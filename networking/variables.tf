@@ -1,7 +1,7 @@
 variable "vpc_name" {
   description = "Name of the vpc"
   type        = string
-  default     = "Sandbox"
+  default     = "sandbox"
 }
 
 variable "vpc_cidr" {
@@ -14,4 +14,9 @@ variable "az_count" {
   description = "Number of availability zones to use"
   type        = number
   default     = 3
+}
+
+variable "enable_nat_gw" {
+  type    = bool
+  default = false
 }
