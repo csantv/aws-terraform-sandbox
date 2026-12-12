@@ -33,6 +33,6 @@ resource "aws_subnet" "isolated" {
 
   tags = {
     Name       = "${var.vpc_name}-isolated-${each.key}"
-    SubnetType = "ISOLATED"
+    SubnetType = "PRIVATE_ISOLATED"
   }
 }
