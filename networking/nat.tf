@@ -1,5 +1,5 @@
 resource "aws_eip" "nat" {
-  for_each = var.enable_nat_gw ? local.az_map : {}
+  for_each = local.use_nat_gw ? local.az_map : {}
 
   domain = "vpc"
 

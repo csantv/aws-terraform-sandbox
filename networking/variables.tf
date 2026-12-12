@@ -16,12 +16,13 @@ variable "az_count" {
   default     = 3
 }
 
-variable "enable_nat_gw" {
-  type    = bool
-  default = false
-}
+variable "nat_mode" {
+  type = string
+  default = "fck_nat"
+  nullable = false
 
-variable "enable_fck_nat" {
-  type    = bool
-  default = false
+  validation {
+    condition = contains(["nat_gw", "fck_nat"], var.nat_mode)
+    error_message = "Invalid value for NAT mode"
+  }
 }

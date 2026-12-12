@@ -1,5 +1,5 @@
 module "fck_nat" {
-  count = var.enable_fck_nat ? 1 : 0
+  count = local.use_fck_nat ? 1 : 0
 
   source  = "RaJiska/fck-nat/aws"
   version = "1.6.1"
