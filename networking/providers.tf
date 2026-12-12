@@ -10,6 +10,7 @@ provider "aws" {
   default_tags {
     tags = {
       ManagedBy = "Terraform"
+      Project   = "Networking"
     }
   }
 }
