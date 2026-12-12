@@ -20,3 +20,8 @@ variable "enable_nat_gw" {
   type    = bool
   default = false
 }
+
+variable "enable_fck_nat" {
+  type    = bool
+  default = false
+}
