@@ -33,6 +33,7 @@ resource "aws_vpc_security_group_egress_rule" "instance_connect_ssh" {
   ip_protocol = "tcp"
   from_port   = 22
   to_port     = 22
+  description = "SSH"
 }
 
 resource "aws_ec2_instance_connect_endpoint" "instance_connect" {
@@ -61,4 +62,5 @@ resource "aws_vpc_security_group_ingress_rule" "instance_connect_access_ssh" {
   ip_protocol = "tcp"
   from_port   = 22
   to_port     = 22
+  description = "SSH"
 }
