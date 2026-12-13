@@ -10,6 +10,6 @@ locals {
     az => index
   }
 
-  use_nat_gw = var.nat_mode == "nat_gw"
+  use_nat_gw  = var.nat_mode == "nat_gw"
   use_fck_nat = var.nat_mode == "fck_nat"
 }

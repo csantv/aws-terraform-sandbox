@@ -17,12 +17,12 @@ variable "az_count" {
 }
 
 variable "nat_mode" {
-  type = string
-  default = "fck_nat"
+  type     = string
+  default  = "fck_nat"
   nullable = false
 
   validation {
-    condition = contains(["nat_gw", "fck_nat"], var.nat_mode)
+    condition     = contains(["nat_gw", "fck_nat"], var.nat_mode)
     error_message = "Invalid value for NAT mode"
   }
 }

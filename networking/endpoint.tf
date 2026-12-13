@@ -19,3 +19,46 @@ resource "aws_vpc_endpoint" "gateway" {
     Name = "${var.vpc_name}-${each.key}-endpoint"
   }
 }
+
+resource "aws_security_group" "instance_connect" {
+  vpc_id      = aws_vpc.main.id
+  name        = "${var.vpc_name}-instance-connect"
+  description = "Security group for EC2 Instance Connect Endpoint"
+}
+
+resource "aws_vpc_security_group_egress_rule" "instance_connect_ssh" {
+  security_group_id = aws_security_group.instance_connect.id
+
+  cidr_ipv4   = aws_vpc.main.cidr_block
+  ip_protocol = "tcp"
+  from_port   = 22
+  to_port     = 22
+}
+
+resource "aws_ec2_instance_connect_endpoint" "instance_connect" {
+  subnet_id = values(aws_subnet.isolated)[0].id
+
+  security_group_ids = [
+    aws_security_group.instance_connect.id
+  ]
+
+  tags = {
+    Name = "${var.vpc_name}-instance-connect"
+  }
+}
+
+resource "aws_security_group" "instance_connect_access" {
+  vpc_id      = aws_vpc.main.id
+  name        = "${var.vpc_name}-instance-connect-access"
+  description = "Allow SSH from EC2 Instance Connect Endpoint"
+}
+
+resource "aws_vpc_security_group_ingress_rule" "instance_connect_access_ssh" {
+  security_group_id = aws_security_group.instance_connect_access.id
+
+  referenced_security_group_id = aws_security_group.instance_connect.id
+
+  ip_protocol = "tcp"
+  from_port   = 22
+  to_port     = 22
+}
