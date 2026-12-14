@@ -7,6 +7,10 @@ resource "aws_vpc" "main" {
   tags = {
     Name = var.vpc_name
   }
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_default_security_group" "main" {
