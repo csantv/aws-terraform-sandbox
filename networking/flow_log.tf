@@ -59,7 +59,6 @@ resource "aws_flow_log" "main" {
   log_destination_type = "cloud-watch-logs"
 
   traffic_type             = "ALL"
-  max_aggregation_interval = 60
 
   depends_on = [
     aws_iam_role_policy.vpc_flow_logs
