@@ -49,12 +49,14 @@ resource "aws_ec2_instance_connect_endpoint" "instance_connect" {
 }
 
 resource "aws_security_group" "instance_connect_access" {
+  #checkov:skip=CKV2_AWS_5:Shared security group for other instances
   vpc_id      = aws_vpc.main.id
   name        = "${var.vpc_name}-instance-connect-access"
   description = "Allow SSH from EC2 Instance Connect Endpoint"
 }
 
 resource "aws_vpc_security_group_ingress_rule" "instance_connect_access_ssh" {
+  #checkov:skip=CKV_AWS_24:Ingress is allowed only from the security group
   security_group_id = aws_security_group.instance_connect_access.id
 
   referenced_security_group_id = aws_security_group.instance_connect.id
