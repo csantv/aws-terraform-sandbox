@@ -1,0 +1,30 @@
+name: CI/CD Test
+
+on:
+  push:
+    paths:
+      - "cicd-test/**"
+
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: codebuild-cicd-test-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Hello World
+        run: echo "Hello from AWS Code Build!"
+
+      - name: Environment information
+        run: |
+          uname -a
+          whoami
+          pwd
+          aws sts get-caller-identity
+
+      - name: List project files
+        working-directory: cicd-test
+        run: ls -lah
