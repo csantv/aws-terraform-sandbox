@@ -11,6 +11,7 @@ resource "aws_lambda_function" "main" {
 
   memory_size = 512
   timeout     = 300
+  architectures = ["arm64"]
 
   # noinspection HILUnresolvedReference
   vpc_config {
