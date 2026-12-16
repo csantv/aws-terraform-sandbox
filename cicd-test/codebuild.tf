@@ -28,8 +28,7 @@ resource "aws_codebuild_project" "runner" {
 
   logs_config {
     cloudwatch_logs {
-      status     = "ENABLED"
-      group_name = aws_cloudwatch_log_group.main.name
+      status     = "DISABLED"
     }
   }
 }
