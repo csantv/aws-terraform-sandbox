@@ -19,6 +19,10 @@ resource "aws_lambda_function" "main" {
     subnet_ids         = slice(values(local.networking.private_subnet_ids), 0, min(2, length(local.networking.private_subnet_ids)))
   }
 
+  ephemeral_storage {
+    size = 512
+  }
+
   depends_on = [
     aws_iam_role_policy_attachment.vpc
   ]
