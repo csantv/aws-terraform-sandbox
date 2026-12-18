@@ -5,6 +5,7 @@ resource "aws_acm_certificate" "main" {
   domain_name               = "aws.cstv.dev"
   subject_alternative_names = ["*.aws.cstv.dev"]
   validation_method         = "DNS"
+  key_algorithm             = "EC_secp384r1"
 
   lifecycle {
     create_before_destroy = true
