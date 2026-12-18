@@ -1,5 +1,7 @@
 resource "aws_acm_certificate" "main" {
-  region = "us-east-2"
+  for_each = toset(["us-east-2"])
+  region = each.key
+
   domain_name = "aws.cstv.dev"
   subject_alternative_names = ["*.aws.cstv.dev"]
   validation_method = "DNS"
@@ -10,6 +12,7 @@ resource "aws_acm_certificate" "main" {
 }
 
 resource "aws_acm_certificate_validation" "main" {
-  certificate_arn = aws_acm_certificate.main.arn
+  for_each = aws_acm_certificate.main
+  certificate_arn = each.value.arn
   validation_record_fqdns = [for record in aws_route53_record.validation : record.fqdn]
 }
