@@ -12,6 +12,14 @@ resource "aws_s3_bucket_public_access_block" "origin" {
   restrict_public_buckets = true
 }
 
+resource "aws_s3_object" "index" {
+  bucket       = aws_s3_bucket.origin.id
+  key          = "index.html"
+  source       = "${path.module}/src/index.html"
+  source_hash  = filemd5("${path.module}/src/index.html")
+  content_type = "text/html"
+}
+
 # See https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html
 data "aws_iam_policy_document" "origin" {
   statement {
