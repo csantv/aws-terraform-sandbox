@@ -16,6 +16,8 @@ resource "aws_cloudfront_function" "main" {
 }
 
 resource "aws_cloudfront_distribution" "main" {
+  comment = "Sandbox distribution"
+
   origin {
     domain_name              = aws_s3_bucket.origin.bucket_regional_domain_name
     origin_id                = local.s3_origin_id
@@ -32,7 +34,7 @@ resource "aws_cloudfront_distribution" "main" {
   viewer_certificate {
     acm_certificate_arn      = local.certificate_arn
     ssl_support_method       = "sni-only"
-    minimum_protocol_version = "TLSv1.2_2021"
+    minimum_protocol_version = "TLSv1.2_2025"
   }
 
   default_cache_behavior {
