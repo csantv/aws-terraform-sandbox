@@ -6,7 +6,7 @@ module "fck_nat" {
   name                          = "${local.networking.vpc_name}-fck-nat"
   vpc_id                        = local.networking.vpc_id
   subnet_id                     = values(local.networking.public_subnet_ids)[0]
-  instance_type                 = "t4g.micro"
+  instance_type                 = "t9g.micro"
   ha_mode                       = false
   credit_specification          = "standard"
   additional_security_group_ids = [local.networking.ec2_instance_connect_access_sg_id]
