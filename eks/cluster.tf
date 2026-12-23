@@ -1,13 +1,12 @@
 resource "aws_eks_cluster" "main" {
   count    = var.enable_eks ? 1 : 0
-  name     = "sandbox"
+  name     = local.cluster_name
   role_arn = aws_iam_role.cluster.arn
+  version  = local.kubernetes_version
 
   access_config {
     authentication_mode = "API"
   }
-
-  version = "1.36"
 
   vpc_config {
     subnet_ids              = values(aws_subnet.control_plane)[*].id

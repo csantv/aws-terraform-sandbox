@@ -1,6 +1,9 @@
 locals {
   networking = data.terraform_remote_state.networking.outputs
 
+  cluster_name       = "Sandbox"
+  kubernetes_version = "1.36"
+
   vpc_name = "eks-sandbox"
   vpc_cidr = "10.1.0.0/21"
   subnet_cidrs = {
