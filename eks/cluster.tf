@@ -1,4 +1,5 @@
 resource "aws_eks_cluster" "main" {
+  count    = var.enable_eks ? 1 : 0
   name     = "sandbox"
   role_arn = aws_iam_role.cluster.arn
 
@@ -9,9 +10,9 @@ resource "aws_eks_cluster" "main" {
   version = "1.36"
 
   vpc_config {
-    subnet_ids = values(aws_subnet.control_plane)[*].id
+    subnet_ids              = values(aws_subnet.control_plane)[*].id
     endpoint_private_access = true
-    endpoint_public_access = false
+    endpoint_public_access  = false
   }
 
   depends_on = [
