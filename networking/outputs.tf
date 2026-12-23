@@ -40,9 +40,7 @@ output "public_rtb_ids" {
 }
 
 output "private_rtb_ids" {
-  value = {
-    for az, rtb in aws_route_table.private : az => rtb.id
-  }
+  value = aws_route_table.private.id
 }
 
 output "isolated_rtb_ids" {

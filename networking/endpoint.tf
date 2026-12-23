@@ -5,15 +5,11 @@ resource "aws_vpc_endpoint" "gateway" {
   vpc_endpoint_type = "Gateway"
   service_name      = "com.amazonaws.${data.aws_region.current.region}.${each.key}"
 
-  route_table_ids = concat(
-    [
-      aws_route_table.public.id,
-      aws_route_table.isolated.id
-    ],
-    [
-      for rt in aws_route_table.private : rt.id
-    ]
-  )
+  route_table_ids = [
+    aws_route_table.public.id,
+    aws_route_table.isolated.id,
+    aws_route_table.private.id
+  ]
 
   tags = {
     Name = "${var.vpc_name}-${each.key}-endpoint"

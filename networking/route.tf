@@ -23,12 +23,10 @@ resource "aws_route_table" "isolated" {
 }
 
 resource "aws_route_table" "private" {
-  for_each = local.subnet_cidrs.private
-
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name = "${var.vpc_name}-private-rt-${each.key}"
+    Name = "${var.vpc_name}-private-rt"
   }
 }
 
@@ -38,13 +36,13 @@ resource "aws_route" "public_internet" {
   gateway_id             = aws_internet_gateway.main.id
 }
 
-resource "aws_route" "private_internet" {
-  for_each = aws_nat_gateway.main
-
-  route_table_id         = aws_route_table.private[each.key].id
-  destination_cidr_block = "0.0.0.0/0"
-  nat_gateway_id         = each.value.id
-}
+# resource "aws_route" "private_internet" {
+#   for_each = aws_nat_gateway.main
+#
+#   route_table_id         = aws_route_table.private[each.key].id
+#   destination_cidr_block = "0.0.0.0/0"
+#   nat_gateway_id         = each.value.id
+# }
 
 resource "aws_route_table_association" "public" {
   for_each = aws_subnet.public
@@ -57,7 +55,7 @@ resource "aws_route_table_association" "private" {
   for_each = aws_subnet.private
 
   subnet_id      = each.value.id
-  route_table_id = aws_route_table.private[each.key].id
+  route_table_id = aws_route_table.private.id
 }
 
 resource "aws_route_table_association" "isolated" {
