@@ -3,6 +3,10 @@ resource "aws_security_group" "main" {
   vpc_id      = local.networking.vpc_id
   name_prefix = "${local.networking.vpc_name}-network-test-"
 
+  depends_on = [
+    aws_iam_role_policy_attachment.vpc
+  ]
+
   tags = {
     Name = "${local.networking.vpc_name}-network-test"
   }

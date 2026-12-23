@@ -23,7 +23,7 @@ resource "aws_route_table" "isolated" {
 }
 
 resource "aws_route_table" "private" {
-  for_each = local.az_map
+  for_each = local.subnet_cidrs.private
 
   vpc_id = aws_vpc.main.id
 

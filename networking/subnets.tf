@@ -1,9 +1,9 @@
 resource "aws_subnet" "public" {
-  for_each = local.az_map
+  for_each = local.subnet_cidrs.public
 
-  vpc_id            = aws_vpc.main.id
-  availability_zone = each.key
-  cidr_block        = cidrsubnet(var.vpc_cidr, 8, each.value)
+  vpc_id               = aws_vpc.main.id
+  availability_zone_id = each.key
+  cidr_block           = each.value
 
   tags = {
     Name       = "${var.vpc_name}-public-${each.key}"
@@ -12,11 +12,11 @@ resource "aws_subnet" "public" {
 }
 
 resource "aws_subnet" "private" {
-  for_each = local.az_map
+  for_each = local.subnet_cidrs.private
 
-  vpc_id            = aws_vpc.main.id
-  availability_zone = each.key
-  cidr_block        = cidrsubnet(var.vpc_cidr, 8, each.value + 10)
+  vpc_id               = aws_vpc.main.id
+  availability_zone_id = each.key
+  cidr_block           = each.value
 
   tags = {
     Name       = "${var.vpc_name}-private-${each.key}"
@@ -25,11 +25,11 @@ resource "aws_subnet" "private" {
 }
 
 resource "aws_subnet" "isolated" {
-  for_each = local.az_map
+  for_each = local.subnet_cidrs.isolated
 
-  vpc_id            = aws_vpc.main.id
-  availability_zone = each.key
-  cidr_block        = cidrsubnet(var.vpc_cidr, 8, each.value + 20)
+  vpc_id               = aws_vpc.main.id
+  availability_zone_id = each.key
+  cidr_block           = each.value
 
   tags = {
     Name       = "${var.vpc_name}-isolated-${each.key}"

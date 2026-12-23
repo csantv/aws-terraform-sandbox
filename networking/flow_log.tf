@@ -58,7 +58,7 @@ resource "aws_flow_log" "main" {
   log_destination      = aws_cloudwatch_log_group.vpc_flow_logs.arn
   log_destination_type = "cloud-watch-logs"
 
-  traffic_type             = "ALL"
+  traffic_type = "ALL"
 
   depends_on = [
     aws_iam_role_policy.vpc_flow_logs
