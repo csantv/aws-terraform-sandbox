@@ -20,26 +20,22 @@ resource "aws_eks_cluster" "main" {
   ]
 }
 
-resource "aws_iam_role" "cluster" {
-  name_prefix = "eks-sandbox-"
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Action = [
-          "sts:AssumeRole",
-          "sts:TagSession"
-        ]
-        Effect = "Allow"
-        Principal = {
-          Service = "eks.amazonaws.com"
-        }
-      },
-    ]
-  })
+resource "aws_eks_access_entry" "main" {
+  count = length(aws_eks_cluster.main)
+
+  cluster_name  = aws_eks_cluster.main[count.index].name
+  principal_arn = "arn:aws:iam::725631383359:role/managed/AccountFullAccessRole"
+  type          = "STANDARD"
 }
 
-resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSClusterPolicy" {
-  policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
-  role       = aws_iam_role.cluster.name
+resource "aws_eks_access_policy_association" "main" {
+  count = length(aws_eks_cluster.main)
+
+  cluster_name  = aws_eks_cluster.main[count.index].name
+  principal_arn = aws_eks_access_entry.main[count.index].principal_arn
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+
+  access_scope {
+    type = "cluster"
+  }
 }
