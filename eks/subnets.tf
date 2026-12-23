@@ -6,8 +6,9 @@ resource "aws_subnet" "public" {
   cidr_block           = each.value
 
   tags = {
-    Name       = "${local.vpc_name}-public-${each.key}"
-    SubnetType = "PUBLIC"
+    Name                     = "${local.vpc_name}-public-${each.key}"
+    SubnetType               = "PUBLIC"
+    "kubernetes.io/role/elb" = 1
   }
 }
 
@@ -19,8 +20,9 @@ resource "aws_subnet" "private" {
   cidr_block           = each.value
 
   tags = {
-    Name       = "${local.vpc_name}-private-${each.key}"
-    SubnetType = "PRIVATE"
+    Name                              = "${local.vpc_name}-private-${each.key}"
+    SubnetType                        = "PRIVATE"
+    "kubernetes.io/role/internal-elb" = 1
   }
 }
 

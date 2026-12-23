@@ -16,7 +16,7 @@ resource "aws_vpc_peering_connection" "main" {
 # noinspection HILUnresolvedReference
 resource "aws_route" "requester" {
   for_each = {
-    private = aws_route_table.private.id,
+    private       = aws_route_table.private.id,
     control_plane = aws_route_table.control_plane.id
   }
 
@@ -28,7 +28,7 @@ resource "aws_route" "requester" {
 # noinspection HILUnresolvedReference
 resource "aws_route" "accepter" {
   for_each = {
-    private = local.networking.private_rtb_ids
+    private  = local.networking.private_rtb_ids
     isolated = local.networking.isolated_rtb_ids
   }
 

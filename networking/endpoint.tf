@@ -33,7 +33,8 @@ resource "aws_vpc_security_group_egress_rule" "instance_connect_ssh" {
 }
 
 resource "aws_ec2_instance_connect_endpoint" "instance_connect" {
-  subnet_id = values(aws_subnet.isolated)[0].id
+  subnet_id          = values(aws_subnet.isolated)[0].id
+  preserve_client_ip = false
 
   security_group_ids = [
     aws_security_group.instance_connect.id
