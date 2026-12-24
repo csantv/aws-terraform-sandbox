@@ -22,5 +22,5 @@ resource "aws_iam_role_policy_attachment" "vpc" {
 resource "aws_iam_role_policy" "lambda" {
   policy = data.aws_iam_policy_document.lambda_policy.json
   role   = aws_iam_role.main.name
-  name = "network-test-permissions"
+  name   = "network-test-permissions"
 }

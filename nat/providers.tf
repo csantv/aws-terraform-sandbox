@@ -1,10 +1,16 @@
+locals {
+  backend = jsondecode(file("${path.root}/../sandbox.s3.tfbackend.json"))
+  provider = jsondecode(file("${path.root}/../provider.json"))
+  #account_id = local.provider["account_id"]
+}
+
 provider "aws" {
-  region  = "us-east-2"
-  profile = "personal-sandbox"
+  region  = local.backend["region"]
+  profile = local.backend["profile"]
 
   assume_role {
-    role_arn     = "arn:aws:iam::725631383359:role/TerraformExecutionRole"
-    session_name = "sandbox-session"
+    role_arn     = local.provider["role_arn"]
+    session_name = local.provider["session_name"]
   }
 
   default_tags {

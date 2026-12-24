@@ -9,8 +9,8 @@ resource "aws_lambda_function" "main" {
   filename         = data.archive_file.code.output_path
   source_code_hash = data.archive_file.code.output_base64sha256
 
-  memory_size = 512
-  timeout     = 300
+  memory_size   = 512
+  timeout       = 300
   architectures = ["arm64"]
 
   # noinspection HILUnresolvedReference

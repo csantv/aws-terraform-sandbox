@@ -1,0 +1,5 @@
+{
+  "role_arn": "arn:aws:iam::725631383359:role/TerraformExecutionRole",
+  "session_name": "sandbox-session",
+  "account_id": "725631383359"
+}
