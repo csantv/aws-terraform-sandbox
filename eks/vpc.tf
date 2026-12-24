@@ -27,6 +27,12 @@ resource "aws_default_security_group" "main" {
 resource "aws_default_network_acl" "main" {
   default_network_acl_id = aws_vpc.main.default_network_acl_id
 
+  subnet_ids = concat(
+    values(aws_subnet.public)[*].id,
+    values(aws_subnet.private)[*].id,
+    values(aws_subnet.control_plane)[*].id
+  )
+
   ingress {
     protocol   = -1
     rule_no    = 100

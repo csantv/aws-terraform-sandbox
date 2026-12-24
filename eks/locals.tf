@@ -1,7 +1,7 @@
 locals {
   networking = data.terraform_remote_state.networking.outputs
 
-  cluster_name       = "Sandbox"
+  cluster_name       = "eks-sandbox"
   kubernetes_version = "1.36"
 
   vpc_name = "eks-sandbox"
