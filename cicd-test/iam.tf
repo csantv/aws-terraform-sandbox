@@ -23,7 +23,7 @@ data "aws_iam_policy_document" "runner" {
       "codeconnections:GetConnectionToken",
       "codeconnections:GetConnection"
     ]
-    resources = ["arn:aws:codeconnections:us-east-2:725631383359:connection/62021eef-50ad-47be-9e1a-9bd8e955a2d8"]
+    resources = [local.github_connection_arn]
   }
 }
 

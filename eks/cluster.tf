@@ -32,7 +32,7 @@ resource "aws_eks_access_entry" "main" {
   count = length(aws_eks_cluster.main)
 
   cluster_name  = aws_eks_cluster.main[count.index].name
-  principal_arn = "arn:aws:iam::725631383359:role/managed/AccountFullAccessRole"
+  principal_arn = "arn:aws:iam::${local.account_id}:role/managed/AccountFullAccessRole"
   type          = "STANDARD"
 }
 
