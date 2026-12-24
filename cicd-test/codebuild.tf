@@ -21,7 +21,7 @@ resource "aws_codebuild_project" "runner" {
     location = "https://github.com/csantv/aws-terraform-sandbox.git"
 
     auth {
-      resource = local.github_connection_arn
+      resource = local.github["connection_arn"]
       type     = "CODECONNECTIONS"
     }
   }

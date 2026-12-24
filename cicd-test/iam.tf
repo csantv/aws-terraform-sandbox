@@ -23,7 +23,9 @@ data "aws_iam_policy_document" "runner" {
       "codeconnections:GetConnectionToken",
       "codeconnections:GetConnection"
     ]
-    resources = [local.github_connection_arn]
+    resources = [
+      local.github["connection_arn"]
+    ]
   }
 }
 
