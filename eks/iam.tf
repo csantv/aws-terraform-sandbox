@@ -51,7 +51,7 @@ resource "aws_iam_role_policy_attachment" "worker_AmazonEC2ContainerRegistryPull
 }
 
 resource "aws_iam_role" "vpc_cni" {
-  name_prefix = "eks-vpc-cni-"
+  name_prefix        = "eks-vpc-cni-"
   assume_role_policy = data.aws_iam_policy_document.pod_identity.json
 }
 

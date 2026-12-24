@@ -38,3 +38,35 @@ resource "aws_eks_access_policy_association" "main" {
     type = "cluster"
   }
 }
+
+resource "aws_eks_node_group" "main" {
+  count = length(aws_eks_cluster.main)
+
+  cluster_name  = aws_eks_cluster.main[count.index].name
+  node_role_arn = aws_iam_role.worker.arn
+  subnet_ids    = values(aws_subnet.private)[*].id
+
+  node_group_name = "main"
+  ami_type        = "AL2023_ARM_64_STANDARD"
+  instance_types  = ["t4g.medium"]
+  capacity_type   = "ON_DEMAND"
+
+  disk_size = 20
+
+  scaling_config {
+    min_size     = 2
+    desired_size = 3
+    max_size     = 6
+  }
+
+  update_config {
+    max_unavailable = 1
+  }
+
+  depends_on = [
+    aws_route.private_internet,
+    aws_iam_role_policy_attachment.worker_AmazonEKSWorkerNodePolicy,
+    aws_iam_role_policy_attachment.vpc_cni_AmazonEKS_CNI_Policy,
+    aws_iam_role_policy_attachment.worker_AmazonEC2ContainerRegistryPullOnly
+  ]
+}

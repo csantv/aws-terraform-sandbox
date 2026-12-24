@@ -47,6 +47,10 @@ output "isolated_rtb_ids" {
   value = aws_route_table.isolated.id
 }
 
+output "ec2_instance_connect_sg_id" {
+  value = aws_security_group.instance_connect.id
+}
+
 output "ec2_instance_connect_access_sg_id" {
   value = aws_security_group.instance_connect_access.id
 }
