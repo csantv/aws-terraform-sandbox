@@ -28,7 +28,7 @@ resource "aws_codebuild_project" "runner" {
 
   logs_config {
     cloudwatch_logs {
-      status     = "DISABLED"
+      status = "DISABLED"
     }
   }
 }

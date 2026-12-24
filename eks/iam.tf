@@ -66,7 +66,7 @@ resource "aws_iam_role_policy_attachment" "vpc_cni_AmazonEKS_CNI_Policy" {
 }
 
 resource "aws_iam_role" "cloudwatch" {
-  name_prefix = "eks-cloudwatch-"
+  name_prefix        = "eks-cloudwatch-"
   assume_role_policy = data.aws_iam_policy_document.pod_identity.json
 }
 

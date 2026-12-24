@@ -20,7 +20,7 @@ resource "aws_launch_template" "main" {
   }
 
   metadata_options {
-    http_tokens = "required"
+    http_tokens            = "required"
     instance_metadata_tags = "enabled"
   }
 
@@ -28,9 +28,9 @@ resource "aws_launch_template" "main" {
     device_name = "/dev/xvda"
 
     ebs {
-      volume_size = 20
-      volume_type = "gp3"
-      encrypted = true
+      volume_size           = 20
+      volume_type           = "gp3"
+      encrypted             = true
       delete_on_termination = true
     }
   }

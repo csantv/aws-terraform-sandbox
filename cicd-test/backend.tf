@@ -1,5 +1,5 @@
 terraform {
   backend "s3" {
-    key          = "cicd-test/terraform.tfstate"
+    key = "cicd-test/terraform.tfstate"
   }
 }

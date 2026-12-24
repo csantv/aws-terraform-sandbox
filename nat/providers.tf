@@ -1,5 +1,5 @@
 locals {
-  backend = jsondecode(file("${path.root}/../sandbox.s3.tfbackend.json"))
+  backend  = jsondecode(file("${path.root}/../sandbox.s3.tfbackend.json"))
   provider = jsondecode(file("${path.root}/../provider.json"))
   #account_id = local.provider["account_id"]
 }

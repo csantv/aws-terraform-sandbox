@@ -1,5 +1,5 @@
 terraform {
   backend "s3" {
-    key          = "nat/terraform.tfstate"
+    key = "nat/terraform.tfstate"
   }
 }
