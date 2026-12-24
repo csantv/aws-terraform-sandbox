@@ -50,6 +50,11 @@ resource "aws_iam_role_policy_attachment" "worker_AmazonEC2ContainerRegistryPull
   role       = aws_iam_role.worker.name
 }
 
+resource "aws_iam_role_policy_attachment" "worker_ssm" {
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+  role       = aws_iam_role.worker.name
+}
+
 resource "aws_iam_role" "vpc_cni" {
   name_prefix        = "eks-vpc-cni-"
   assume_role_policy = data.aws_iam_policy_document.pod_identity.json
@@ -61,7 +66,7 @@ resource "aws_iam_role_policy_attachment" "vpc_cni_AmazonEKS_CNI_Policy" {
 }
 
 resource "aws_iam_role" "cloudwatch" {
-  name_prefix = "els-cloudwatch-"
+  name_prefix = "eks-cloudwatch-"
   assume_role_policy = data.aws_iam_policy_document.pod_identity.json
 }
 
