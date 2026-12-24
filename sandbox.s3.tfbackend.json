@@ -1,0 +1,7 @@
+{
+  "bucket": "terraform-states-725631383359-us-east-2-an",
+  "region": "us-east-2",
+  "encrypt": true,
+  "use_lockfile": true,
+  "profile": "personal-sandbox"
+}
