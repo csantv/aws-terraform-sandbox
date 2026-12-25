@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: podinfo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: podinfo
+  template:
+    metadata:
+      labels:
+        app: podinfo
+    spec:
+      containers:
+        - name: podinfo
+          image: docker.io/stefanprodan/podinfo:7.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9898
+              protocol: TCP
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: podinfo
+spec:
+  type: ClusterIP
+  selector:
+    app: podinfo
+  ports:
+    - protocol: TCP
+      port: 9898
+      targetPort: 9898
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: podinfo
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - backend:
+              service:
+                name: podinfo
+                port:
+                  number: 9898
+            pathType: Prefix
+            path: /
